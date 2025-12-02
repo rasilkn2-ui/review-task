@@ -10,8 +10,8 @@ class SignupPage extends StatelessWidget {
 
   SignupPage({super.key});
 
-  void signup(BuildContext context) {
-    final box = Hive.box<User>('_mybox');
+  void signup(BuildContext context) async{
+    var box = await Hive.openBox<User>('_mybox');
 
     final user = User(
       name: nameController.text.trim(),
